@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration TaxiMeter Pro</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --success: #4cc9f0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h1 svg {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--light);
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Configuration TaxiMeter Pro
+        </h1>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="tablet-number">N° Tablette</label>
+                <input type="text" id="tablet-number" placeholder="TAXI-1234">
+            </div>
+            
+            <div class="form-group">
+                <label for="owner-name">Nom Propriétaire</label>
+                <input type="text" id="owner-name" placeholder="Nom complet">
+            </div>
+            
+            <div class="form-group">
+                <label for="hat-number">N° Chapeau</label>
+                <input type="text" id="hat-number" placeholder="04/01 0545">
+            </div>
+            
+            <div class="form-group">
+                <label for="purchase-date">Date d'achat</label>
+                <input type="date" id="purchase-date">
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                </svg>
+                Tableau de Tarification
+            </h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type de Course</th>
+                        <th>Tarif Base (€)</th>
+                        <th>Prix/km (€)</th>
+                        <th>Suppléments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Standard</td>
+                        <td><input type="number" value="2.50" step="0.10"></td>
+                        <td><input type="number" value="1.20" step="0.05"></td>
+                        <td><input type="text" value="Nuit +20%"></td>
+                    </tr>
+                    <tr>
+                        <td>Aéroport</td>
+                        <td><input type="number" value="5.00" step="0.10"></td>
+                        <td><input type="number" value="1.50" step="0.05"></td>
+                        <td><input type="text" value="Bagage +1€"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Programmation Temps
+            </h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="day-rate">Tarif Jour</label>
+                    <input type="number" id="day-rate" value="1.20" step="0.05">
+                </div>
+                
+                <div class="form-group">
+                    <label for="night-rate">Tarif Nuit</label>
+                    <input type="number" id="night-rate" value="1.50" step="0.05">
+                </div>
+                
+                <div class="form-group">
+                    <label for="night-start">Début Nuit</label>
+                    <input type="time" id="night-start" value="20:00">
+                </div>
+                
+                <div class="form-group">
+                    <label for="night-end">Fin Nuit</label>
+                    <input type="time" id="night-end" value="06:00">
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Programmation Impulsion
+            </h2>
+            
+            <div class="form-group">
+                <label for="pulse-value">Valeur par impulsion (km)</label>
+                <input type="number" id="pulse-value" value="0.01" step="0.001" min="0.001">
+            </div>
+        </div>
+        
+        <div class="footer-actions">
+            <button class="btn">
+                <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                Annuler
+            </button>
+            <button class="btn btn-primary">
+                <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Enregistrer Configuration
+            </button>
+        </div>
+    </div>
+</body>
+</html>

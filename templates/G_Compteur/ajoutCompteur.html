@@ -1,0 +1,184 @@
+<div class="container mt-4">
+  <h3>Ajouter un Compteur</h3>
+
+  <!-- 🔎 Recherche Propriétaire -->
+  <div class="mb-3 d-flex align-items-center">
+    <input type="text" id="searchUserId" class="form-control me-2" placeholder="ID Propriétaire (ex: CL01)">
+    <button class="btn btn-primary" onclick="searchUser()">Rechercher</button>
+    <button class="btn btn-success ms-2" data-bs-toggle="modal" data-bs-target="#addUserModal">
+      <i class="mdi mdi-plus"></i> Nouveau Propriétaire
+    </button>
+  </div>
+
+  <!-- Formulaire Propriétaire -->
+  <div id="userForm">
+    <h5>Propriétaire</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label>Nom</label>
+        <input type="text" id="nom" class="form-control" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label>Prénom</label>
+        <input type="text" id="prenom" class="form-control" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label>CIN</label>
+        <input type="text" id="cin" class="form-control" readonly>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label>Téléphone</label>
+        <input type="text" id="telephone" class="form-control" readonly>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulaire Compteur + Voiture -->
+  <form id="compteurForm" onsubmit="addCompteur(event)">
+    <h5 class="mt-4">Compteur</h5>
+    <div class="mb-3">
+      <label>Date d'achat</label>
+      <input type="date" id="dateAchat" class="form-control" required>
+    </div>
+
+    <h5>Voiture</h5>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label>Type</label>
+        <input type="text" id="type" class="form-control" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label>Matricule</label>
+        <input type="text" id="matricule" class="form-control" required>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label>Numéro de chapeau</label>
+        <input type="text" id="num_chapeau" class="form-control">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label>Validité laisser passer</label>
+      <input type="date" id="validite_laisser_passer" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Ajouter Compteur</button>
+  </form>
+</div>
+
+<!-- ✅ Modal pour Ajouter Nouveau Propriétaire -->
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered"> <!-- ✅ Pop-up centré -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nouveau Propriétaire</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="newUserForm" onsubmit="addUser(event)">
+          <div class="row">
+            <div class="col-md-6 mb-3"><label>Nom</label><input type="text" id="new_nom" class="form-control" required></div>
+            <div class="col-md-6 mb-3"><label>Prénom</label><input type="text" id="new_prenom" class="form-control" required></div>
+            <div class="col-md-6 mb-3"><label>CIN</label><input type="text" id="new_cin" class="form-control" required></div>
+            <div class="col-md-6 mb-3"><label>Date Naissance</label><input type="date" id="new_date_naissance" class="form-control" required></div>
+            <div class="col-md-6 mb-3"><label>Téléphone</label><input type="text" id="new_telephone" class="form-control" required></div>
+            <div class="col-md-6 mb-3"><label>Username</label><input type="text" id="new_username" class="form-control" required></div>
+            <div class="col-md-6 mb-3"><label>Password</label><input type="password" id="new_password" class="form-control" required></div>
+            <div class="col-md-6 mb-3"><label>Numéro Permis</label><input type="text" id="new_numero_permis" class="form-control" required></div>
+          </div>
+          <button type="submit" class="btn btn-success">Enregistrer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUserId = null;
+
+// 🔎 Rechercher propriétaire
+async function searchUser() {
+  const id = document.getElementById("searchUserId").value;
+  if (!id) return alert("Veuillez entrer un ID");
+
+  const res = await fetch(`http://localhost:3000/user/users/${id}`);
+  const data = await res.json();
+
+  if (res.ok) {
+    currentUserId = data.id;
+    document.getElementById("nom").value = data.nom;
+    document.getElementById("prenom").value = data.prenom;
+    document.getElementById("cin").value = data.cin;
+    document.getElementById("telephone").value = data.telephone;
+  } else {
+    alert(data.message || "Utilisateur non trouvé");
+  }
+}
+
+// ➕ Ajouter propriétaire
+async function addUser(e) {
+  e.preventDefault();
+  const body = {
+    nom: document.getElementById("new_nom").value,
+    prenom: document.getElementById("new_prenom").value,
+    date_naissance: document.getElementById("new_date_naissance").value,
+    cin: document.getElementById("new_cin").value,
+    numero_permis: document.getElementById("new_numero_permis").value,
+    telephone: document.getElementById("new_telephone").value,
+    username: document.getElementById("new_username").value,
+    password: document.getElementById("new_password").value
+  };
+
+  const res = await fetch("http://localhost:3000/user/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json();
+  if (res.ok) {
+    currentUserId = data.user.id;
+    document.getElementById("nom").value = data.user.nom;
+    document.getElementById("prenom").value = data.user.prenom;
+    document.getElementById("cin").value = data.user.cin;
+    document.getElementById("telephone").value = data.user.telephone;
+
+    // Fermer le modal
+    bootstrap.Modal.getInstance(document.getElementById("addUserModal")).hide();
+  } else {
+    alert(data.message);
+  }
+}
+
+// 🚀 Ajouter compteur
+async function addCompteur(e) {
+  e.preventDefault();
+  if (!currentUserId) return alert("Veuillez d'abord sélectionner ou créer un propriétaire");
+
+  const body = {
+    idUser: currentUserId,
+    dateAchat: document.getElementById("dateAchat").value,
+    voiture: {
+      type: document.getElementById("type").value,
+      matricule: document.getElementById("matricule").value,
+      num_chapeau: document.getElementById("num_chapeau").value,
+      validite_laisser_passer: document.getElementById("validite_laisser_passer").value
+    }
+  };
+
+  const res = await fetch("http://localhost:3000/user/compteur", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json();
+  if (res.ok) {
+    alert("Compteur ajouté avec succès ✅");
+  } else {
+    alert(data.error || "Erreur lors de l'ajout");
+  }
+}
+</script>
+
+<!-- ✅ Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

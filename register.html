@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Register</title>
+</head>
+<body>
+  <h1>Register</h1>
+  <form id="registerForm">
+    <input type="text" id="nom" placeholder="Nom" required /><br />
+    <input type="text" id="prenom" placeholder="Prénom" required /><br />
+    <input type="text" id="cin" placeholder="CIN" required /><br />
+    <input type="date" id="date_naissance" placeholder="Date de naissance" required /><br />
+    <input type="text" id="numero_permis" placeholder="Numéro de permis" required /><br />
+    <input type="text" id="telephone" placeholder="Téléphone" required /><br />
+    <input type="text" id="username" placeholder="Nom d'utilisateur" required /><br />
+    <input type="email" id="email" placeholder="Email" required /><br />
+    <div>
+      <label for="role">Rôle</label>
+      <select id="role" name="role" required>
+        <option value="PROPRIETAIRE">PROPRIETAIRE</option>
+        <option value="CHAUFFEUR">CHAUFFEUR</option>
+      </select>
+    </div>
+    <input type="password" id="password" placeholder="Mot de passe" required /><br />
+    <button type="submit">S'inscrire</button>
+  </form>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Récupérer les valeurs du formulaire
+      const nom = document.getElementById('nom').value;
+      const prenom = document.getElementById('prenom').value;
+      const cin = document.getElementById('cin').value;
+      const date_naissance = document.getElementById('date_naissance').value;
+      const numero_permis = document.getElementById('numero_permis').value;
+      const telephone = document.getElementById('telephone').value;
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const role = document.getElementById('role').value;
+      const password = document.getElementById('password').value;
+
+      // Préparer le payload JSON
+      const payload = {
+        nom,
+        prenom,
+        cin,
+        date_naissance,
+        numero_permis,
+        telephone,
+        username,
+        email,
+        role,
+        password
+      };
+
+      try {
+        const res = await fetch('http://localhost:3000/user/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+        alert(data.message);
+      } catch (error) {
+        console.error('Erreur lors de la requête:', error);
+        alert('Erreur lors de l\'inscription');
+      }
+    });
+  </script>
+</body>
+</html>
